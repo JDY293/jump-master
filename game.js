@@ -73,6 +73,9 @@
       this.particles = [];
       this.platformPoolTextures = ['platform_mint', 'platform_peach', 'platform_sky', 'platform_lilac'];
       this.activePointers = new Map();
+      this.lavaY = GAME_HEIGHT + 120;
+      this.lavaSpeed = 55;
+      this.lavaGraphics = null;
     }
 
     create() {
@@ -115,6 +118,7 @@
       });
 
       this.setupTouchInput();
+      this.lavaGraphics = this.add.graphics().setDepth(15);
       this.prepareDemoWorld();
     }
 
@@ -287,6 +291,10 @@
       this.spawnPlayer();
 
       this.cameras.main.scrollY = 0;
+      this.lavaY = this.startY + 260;
+      this.lavaSpeed = 55;
+      if (this.lavaGraphics) this.lavaGraphics.clear();
+
       this.drawDynamicBackground(0);
       this.updateHUD();
 
@@ -508,8 +516,34 @@
         }
       }
 
-      // 게임 오버 판정
-      if (this.player.y > this.cameras.main.scrollY + GAME_HEIGHT + 60) {
+            // 올라오는 바닥(위험선) 업데이트
+      const speedBoost = Math.min(this.score * 0.06, 95);
+      this.lavaSpeed = 55 + speedBoost;
+      this.lavaY -= this.lavaSpeed * dt;
+
+      const maxLagY = this.cameras.main.scrollY + GAME_HEIGHT + 140;
+      if (this.lavaY > maxLagY) {
+        this.lavaY = maxLagY;
+      }
+
+      if (this.lavaGraphics) {
+        this.lavaGraphics.clear();
+        const topLineY = this.lavaY;
+        const fillHeight = Math.max(0, this.cameras.main.scrollY + GAME_HEIGHT + 120 - topLineY);
+
+        if (fillHeight > 0) {
+          this.lavaGraphics.fillStyle(0xf43f5e, 0.42);
+          this.lavaGraphics.fillRect(0, topLineY, GAME_WIDTH, fillHeight);
+          this.lavaGraphics.fillStyle(0xfda4af, 0.9);
+          this.lavaGraphics.fillRect(0, topLineY, GAME_WIDTH, 6);
+        }
+      }
+
+      // 게임 오버 판정 (낙하 또는 올라오는 바닥에 닿음)
+      if (
+        this.player.y > this.cameras.main.scrollY + GAME_HEIGHT + 60 ||
+        this.player.body.bottom >= this.lavaY
+      ) {
         this.triggerGameOver();
       }
     }
