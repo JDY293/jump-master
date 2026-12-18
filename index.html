@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Jump Master</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="game-container"></div>
+
+    <!-- 상단 HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-chip">
+        <span class="hud-label">SCORE</span>
+        <span id="score-value" class="hud-value">0</span>
+      </div>
+      <div class="hud-chip hud-best">
+        <span class="hud-label">BEST</span>
+        <span id="best-value" class="hud-value">0</span>
+      </div>
+    </div>
+
+    <!-- 타이틀 오버레이 -->
+    <div id="title-overlay" class="overlay">
+      <div class="card">
+        <div class="badge">MOBILE ARCADE</div>
+        <h1 class="title">Jump Master</h1>
+        <p class="subtitle">화면 좌우를 터치해 젤리 캐릭터를 이동시키고<br />끝없이 위로 점프하세요!</p>
+        <div class="best-pill">BEST <strong id="title-best-value">0</strong></div>
+        <button id="start-btn" class="primary-btn" type="button">게임 시작</button>
+        <p class="hint">모바일: 화면 왼쪽/오른쪽 길게 터치<br />PC: ← / → 방향키 또는 A / D</p>
+      </div>
+    </div>
+
+    <!-- 게임 오버 오버레이 -->
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="card">
+        <div class="badge danger">GAME OVER</div>
+        <h2 class="gameover-title">아쉽습니다!</h2>
+        <div class="result-grid">
+          <div class="result-box">
+            <span class="result-label">최종 점수</span>
+            <span id="final-score-value" class="result-value">0</span>
+          </div>
+          <div class="result-box highlight">
+            <span class="result-label">최고 기록</span>
+            <span id="final-best-value" class="result-value">0</span>
+          </div>
+        </div>
+        <button id="restart-btn" class="primary-btn" type="button">다시 시작</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phaser 3.80.1 무료 CDN (인터넷 연결 필요) -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

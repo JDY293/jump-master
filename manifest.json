@@ -1,0 +1,10 @@
+{
+  "name": "Jump Master",
+  "short_name": "JumpMaster",
+  "description": "모바일 세로형 2D 젤리 점프 아케이드 게임",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e1b4b",
+  "theme_color": "#6366f1"
+}
