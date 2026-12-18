@@ -6,5 +6,13 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#1e1b4b",
-  "theme_color": "#6366f1"
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "JumpMasterIcon.png",
+      "sizes": "819x819",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
